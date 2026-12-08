@@ -96,6 +96,22 @@ def place_ship(grid, row, col, length):
     for i in range(length):
         grid[row][col + i] = "B"
 
+sea = create_grid(5, 5, "~")
+place_ship(sea, 1, 1, 3)
+
+# 4. Placer des éléments dans une grille
+def print_grid(grid):
+    header = "   "
+    for col in range(len(grid[a])):
+        header = header + str(col)
+    print(header)
+    for row in range(len(grid)):
+        print(str(row) + "  " + " ".join(grid[row]))
+
+print_grid(sea)
+
+# EXERCICE
+
 """ ------------------------------------ """
 
 """
@@ -103,6 +119,28 @@ def place_ship(grid, row, col, length):
     SE REPÉRER DANS UNE GRILLES
 ------------------------------------
 """
+
+# 1. Ligne et colonne, y et x
+grid[row][col]
+grid[2][3]
+
+height = len(grid)      # 4
+width = len(grid[0])    # 5
+
+def is_in_grid(grid, row, col):
+    if row < 0 or row >= len(grid):
+        return False
+    if col < 0 or col >= len(grid[row]):
+        return False
+    return True
+
+is_in_grid(sea, 0, 0)
+is_in_grid(sea, 5, 0)
+is_in_grid(sea, -1, 2)
+
+# OUTPUT: True
+# False: too low
+# False: too high
 
 def shoot(grid, row, col):
     print("out of grid")
