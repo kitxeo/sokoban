@@ -9,4 +9,4 @@ turn = True
 if turn == True:
     turn = False
 else:
-    turn = True;
+    turn = True
