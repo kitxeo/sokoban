@@ -19,8 +19,6 @@ row.pop()           # supprime le dernier élément
 row[10]
 # OUTPUT: IndexError: list index out of range => l'index n'existe pas
 
-""" ------------------------------------ """
-
 # 2. Parcourir une liste : valeur != position
 # Par valeur
 for cell in row:
