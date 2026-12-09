@@ -1,16 +1,10 @@
+"""
+------------------------------------
+            PYXEL IMPORT
+------------------------------------
+"""
+
 import pyxel
-
-pyxel.init(128, 128, title="NDC 2023")
-
-def update():
-    if pyxel.btnp(pyxel.KEY_Q):
-        pyxel.quit()
-
-def draw():
-    pyxel.cls(0)
-    pyxel.rect(10, 10, 20, 20, 11)
-
-pyxel.run(update, draw)
 
 player = "@"
 level_test = ["########", # the grid of the current level
@@ -20,21 +14,34 @@ level_test = ["########", # the grid of the current level
               "########"]
 turn = True
 
-input_key = input()
+"""
+------------------------------------
+                GRIDS
+------------------------------------
+"""
 
-def move_player():
-    if input_key == w:
+
+
+"""
+------------------------------------
+            KEY + MOVE
+------------------------------------
+"""
+
+def move_player(): # keybinds
+    if pyxel.btnp(pyxel.KEY_UP):
         # move player up
-    elif input_key == s:
+    elif pyxel.btnp(pyxel.KEY_DOWN):
         # move player down
-    elif input_key == d:
+    elif pyxel.btnp(pyxel.KEY_RIGHT):
         # move player right
-    elif input_key == a:
+    elif pyxel.btnp(pyxel.KEY_LEFT):
         # move player left
     else:
         # don't touch anything
     # save the current location of the player in the grid
 
+#wip might have to remove??? to count if the player can play or if something is moving
 if turn == True:
     move_player() # the player can move
     turn = False
