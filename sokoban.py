@@ -31,15 +31,9 @@ level_one = []
 level_one_check = False
 
 # GRID GENERATION
-def create_grid(nb_rows, nb_cols, value):
-    grid = []
-    for row in range(nb_rows):
-        line = []
-        for col in range(nb_cols):
-            line.append(value)
-        grid.append(line)
-    return grid
-level_one = create_grid(9, 7, " ")
+level_one = "######\n#    #\n#    #\n#    #\n######"
+
+lines = level_one.split("\n")
 
 # WIP/ objects generation + position
 def place_wall(grid, row, col, length):
