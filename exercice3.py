@@ -5,6 +5,9 @@ Se référer au HowTo - Développement de grille (B1)
 ------------------------------------
 """
 # 1. Une liste, ce sont des cases numérotées
+from pyparsing import col
+
+
 row = ["~", "~", "B", "B", "~"]
 
 print(row[2])       # B : lit la case
@@ -56,7 +59,6 @@ sea[0][2]   # 'B' : une case
 len(sea)    # 3 : nombre de lignes
 len(sea[0]) # 3 : nombre de cases par ligne
 
-
 # EXERCICE
 
 """"
@@ -87,9 +89,9 @@ grid = []
 for line in lines:
     grid.append(list(line))
 
-# OUTPUT:[['~', '~', 'B'],
-#         ['~', '~', 'B'],
-#         ['~', '~', ~']]
+# OUTPUT: [['~', '~', 'B'],
+#          ['~', '~', 'B'],
+#          ['~', '~', ~']]
 
 # 3. Placer des éléments dans une grille
 def place_ship(grid, row, col, length):
@@ -124,9 +126,12 @@ print_grid(sea)
 grid[row][col]
 grid[2][3]
 
-height = len(grid)      # 4
-width = len(grid[0])    # 5
+height = len(grid)
+width = len(grid[0])
+# OUTPUT: 4
+# > 5
 
+# 2. Rester dans la grille
 def is_in_grid(grid, row, col):
     if row < 0 or row >= len(grid):
         return False
@@ -139,8 +144,47 @@ is_in_grid(sea, 5, 0)
 is_in_grid(sea, -1, 2)
 
 # OUTPUT: True
-# False: too low
-# False: too high
+# > False: too low
+# > False: too high
+
+# 3. Position relatif des voisins
+DIRECTIONS = {
+    "up": (-1, 0),
+    "down": (1, 0),
+    "left": (0. -1),
+    "right": (0, 1),
+}
+
+dy, dx = DIRECTIONS["up"]
+neighbor = (row + dy, col + dx)
+
+# 4. Regarder les cases voisines
+def count_neighbors(grid, row, col, value):
+    total = 0
+    for name in DIRECTIONS:
+        dy, dx = DIRECTIONS[name]
+        r = row + dy
+        c = col + dx
+        if is_in_grid(grid, r, c):
+            if grid[r][c] == value:
+                total = total + 1
+    return total
+
+count_neighbors(sea, 2, 2, "B") # 1
+
+# 5. Trouver où se trouve un élément
+def find(grid, value):
+    positions = []
+    for row in range(len(grid)):
+        for col in range(len(grid[row])):
+            if grid[row][col] == value:
+                positions.append([row, col])
+    return positions
+
+find(sea, "B")
+# OUTPUT: [[1, 1], [1, 2], [1, 3]]
+
+# EXERCICE
 
 def shoot(grid, row, col):
     print("out of grid")
