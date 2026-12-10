@@ -4,6 +4,8 @@
 ------------------------------------
 """
 import pyxel
+import time
+import curses
 from pyparsing import col
 
 """
@@ -12,6 +14,12 @@ from pyparsing import col
 ------------------------------------
 """
 
+class App():
+    def __init__(self):
+
+    def update(self): # keybinds
+
+    def draw(self):
 # KEYBINDS
 # if level_one_check == False or pyxel.btnp(pyxel.KEY_R):
     # reset the level
@@ -51,6 +59,7 @@ level_one = [
     ["#", "#", "#", "#", "#\n"]
 ]
 
+
 def update():
     pass # steps 1 and 2
 
@@ -62,4 +71,3 @@ def draw(): # step 3
 # pyxel.init(128, 128, title="SOKOBAN by Kitxeo")
 # pyxel.run(update, draw)
 draw()
-
