@@ -16,24 +16,27 @@ from pyparsing import col
 #     update_state()
 #     draw_frame()
 
+level_one = [
+    ["#", "#", "#", "#", "#"],
+    ["#", " ", "@", ".", "#"],
+    ["#", "*", " ", " ", "#"],
+    ["#", " ", " ", "$", "#"],
+    ["#", " ", " ", " ", "#"],
+    ["#", "#", "#", "#", "#"]
+]
+
 TILE = 16
 def draw_tiles(col, row):
     x = col * TILE
     y = row * TILE
-    pyxel.rectb(x + 0,y + 0,16,16, pyxel.COLOR_YELLOW)
+    pyxel.rectb(x + 3,y + 3,16,16, pyxel.COLOR_YELLOW)
 
 def update():
     pass # steps 1 and 2
 
 def draw(): # step 3
     pyxel.cls(pyxel.COLOR_NAVY)
-    # draw_tiles(1, 1)
-    # draw_tiles(1, 2)
-    # draw_tiles(2, 1)
-    # draw_tiles(2, 2)
-    # draw_tiles(3, 1)
-    # draw_tiles(3, 3)
-    # draw_tiles(4, 1)
+    
 
 pyxel.init(128, 128, title="SOKOBAN by Kitxeo")
 pyxel.run(update, draw)
@@ -63,14 +66,7 @@ level_one = []
 level_one_check = False
 
 # GRID GENERATION
-level_one = [
-    ["#", "#", "#", "#", "#"],
-    ["#", " ", "@", ".", "#"],
-    ["#", "*", " ", " ", "#"],
-    ["#", " ", " ", "$", "#"],
-    ["#", " ", " ", " ", "#"],
-    ["#", "#", "#", "#", "#"]
-]
+
 
 print(level_one)
 
