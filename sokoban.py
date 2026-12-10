@@ -36,6 +36,7 @@ def update():
 
 def draw(): # step 3
     pyxel.cls(pyxel.COLOR_NAVY)
+    pyxel.tilemap(0).pget(0, ['##########\n#       .#\n#   .#  $#\n#   $#  @#\n#        #\n##########'])
     
 
 pyxel.init(128, 128, title="SOKOBAN by Kitxeo")
