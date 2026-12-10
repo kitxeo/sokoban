@@ -1,0 +1,4 @@
+find the last key\n
+cross the bridge\n
+
+defeat the dragon
