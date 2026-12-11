@@ -6,8 +6,8 @@
 import pyxel
 from pyparsing import col
 
-def update(self):
-    def keybinds(self): # keybinds
+def keybinds():
+    def update(self): # keybinds
         if pyxel.btn(pyxel.KEY_UP):
             self.player.move_up() # move player up
         elif pyxel.btn(pyxel.KEY_DOWN):
@@ -25,7 +25,7 @@ def draw(self): #idk why you need it
 
 class App(): # whole clas of the ap
     game_over = False
-    # the stuff to import the txt map
+    # the stuff to import the txt map   
     with open("sokoban_lev1.txt", "r", encoding="utf-8") as file:
             levels = file.read()
 
@@ -58,7 +58,7 @@ class App(): # whole clas of the ap
             grid[row][col + i] = "@"
     #check if the game is over or not
     while game_over == False:
-        key_input = print(input(update()))
+        key_input = print(input(keybinds()))
 
         def horizontal_move(): #okay this doesnt wokr at all
             def count_neighbors(grid, row, col, value):
