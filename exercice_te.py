@@ -36,4 +36,4 @@ def load_quest(path):
 print(load_quest("quest.txt"))
 
 def save_quests(quest, path):
-    
+    pass
